@@ -1,9 +1,45 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-## This is NOT the Next.js you know
+## About the Project
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+**Streamline** is a simple task manager web application built with Next.js, using HeroUI for UI components.
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+## Tech Stack
+
+- **Framework**: Next.js (App Router)
+- **UI Library**: HeroUI
+- **Class utility**: clsx
+- **Validation**: zod
+- **Icons**: lucide-react
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Authentication**: Better Auth
+- **Database & ORM**: PostgreSQL, Drizzle ORM (@better-auth/drizzle-adapter)
+
+## Project Structure & Architecture
+
+- `app/` - Next.js App Router pages and layouts.
+- `components/` - Reusable UI components (atoms/molecules).
+- `features/` - Feature-based modules (e.g., `tasks`, `auth`). Each feature has its own components, hooks, and server actions.
+- `db/` - Drizzle schemas, migrations, and database connection.
+- `lib/` - Shared utilities, helpers, and configs.
+
+## Working with plans
+
+Plan files are located in the `.plans/active` directory.
+
+## In progress
+
+- [ ] Task description with context
+- [ ] Another task
+
+## Completed
+
+- [x] Completed task
+- [x] Completed task
+
+## Notes
+
+- Technical solutions, open questions, blockers.
 
 <!-- END:nextjs-agent-rules -->
