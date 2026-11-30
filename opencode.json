@@ -13,6 +13,10 @@
       "better-auth": {
         "type": "remote",
         "url": "https://mcp.better-auth.com/mcp"
+      },
+      "drizzle": {
+        "type": "local",
+        "command": ["npx", "--no-install", "drizzle-kit", "mcp"]
       }
     }
   }

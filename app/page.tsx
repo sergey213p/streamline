@@ -1,5 +1,5 @@
-import { ThemeSwitch } from "@/components/theme-switch";
+import { redirect } from "next/navigation";
 
 export default function Home() {
-  return <ThemeSwitch />;
+  redirect("/login");
 }
