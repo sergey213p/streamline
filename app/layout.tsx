@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import clsx from "clsx";
 
-import { Providers } from "./providers";
+import { Providers } from "@/app/providers";
 import { fontSans } from "@/lib/fonts";
 
 export const metadata: Metadata = {

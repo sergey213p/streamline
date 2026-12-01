@@ -15,7 +15,7 @@
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS
 - **Authentication**: Better Auth
-  - Adapter: @better-auth/drizzle-adapter
+  - **Adapter**: @better-auth/drizzle-adapter
 - **Database**: PostgreSQL
 - **ORM**: Drizzle ORM
 - **Migration Tool**: Drizzle Kit
@@ -25,10 +25,12 @@
 ## Project Structure & Architecture
 
 - `app/` - Next.js App Router pages and layouts.
+- `app/api/` - Next.js Route Handlers (API endpoints). E.g., `app/api/auth/[...all]/route.ts` exposes all Better Auth routes via `toNextJsHandler(auth)`.
 - `components/` - Reusable UI components (atoms/molecules).
 - `features/` - Feature-based modules (e.g., `tasks`, `auth`). Each feature has its own components, hooks, and server actions.
 - `db/` - Drizzle schemas, migrations, and database connection.
 - `lib/` - Shared utilities, helpers, and configs.
+- `scripts/` - Standalone Node scripts executed with `tsx` (e.g., `scripts/seed.ts`, run via `npm run db:seed`).
 
 ## Common Commands
 
@@ -40,6 +42,7 @@
 - `npm run db:migrate` — apply migrations
 - `npm run db:push` — push schema directly to DB (for local development)
 - `npm run db:studio` — open Drizzle Studio
+- `npm run db:seed` — seed database with an initial user (`tsx scripts/seed.ts`)
 
 ## Environment Variables
 
@@ -58,12 +61,15 @@ Required variables:
 - `DATABASE_URL` — Full PostgreSQL connection string (e.g., `postgresql://user:password@localhost:5432/streamline`)
 - `PGADMIN_DEFAULT_EMAIL` — pgAdmin default login email (for local dev)
 - `PGADMIN_DEFAULT_PASSWORD` — pgAdmin default login password (for local dev)
+- `STREAMLINE_USERNAME` — Username for the seeded initial user
+- `STREAMLINE_PASSWORD` — Password for the seeded initial user
 
 All environment variables must be typed and validated via `zod` in `lib/env.ts`.
 
 # Code Style Rules
 
 - **No comments**: Do NOT write explanatory comments, inline comments, block comments, or TODO/FIXME markers in code files unless explicitly requested by the user. Let the code speak for itself through clear naming and structure.
+- **Imports**: Always use the `@/` path alias for internal imports (e.g., `@/components/ui/button`, `@/features/tasks/...`, `@/lib/env`). Do not use relative paths such as `./` or `../`.
 
 ## Working with plans
 
@@ -78,9 +84,5 @@ Plan files are located in the `.plans/active` directory.
 
 - [x] Completed task
 - [x] Completed task
-
-## Notes
-
-- Technical solutions, open questions, blockers.
 
 <!-- END:nextjs-agent-rules -->
