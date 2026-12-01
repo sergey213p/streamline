@@ -3,7 +3,7 @@ import "./globals.css";
 import clsx from "clsx";
 
 import { Providers } from "./providers";
-import { fontSans } from "@/config/fonts";
+import { fontSans } from "@/lib/fonts";
 
 export const metadata: Metadata = {
   title: "Create Next App",

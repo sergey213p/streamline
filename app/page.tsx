@@ -1,5 +1,11 @@
-import { ThemeSwitch } from "@/components/theme-switch";
+import { redirect } from "next/navigation";
 
-export default function Home() {
-  return <ThemeSwitch />;
+import { getServerSession } from "@/features/auth/server";
+
+export const instant = false;
+
+export default async function Home() {
+  const session = await getServerSession();
+
+  redirect(session ? "/board" : "/login");
 }
