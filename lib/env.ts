@@ -18,6 +18,9 @@ const envSchema = z.object({
 
   PGADMIN_DEFAULT_EMAIL: z.email().optional(),
   PGADMIN_DEFAULT_PASSWORD: z.string().min(1).optional(),
+
+  STREAMLINE_USERNAME: z.string().min(1, "STREAMLINE_USERNAME is required"),
+  STREAMLINE_PASSWORD: z.string().min(1, "STREAMLINE_PASSWORD is required"),
 });
 
 const parsed = envSchema.safeParse(process.env);

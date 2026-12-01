@@ -1,10 +1,11 @@
 import "dotenv/config";
 
-import { auth } from "../features/auth/auth";
-import { db } from "../db";
+import { auth } from "@/features/auth/auth";
+import { db } from "@/db";
+import { env } from "@/lib/env";
 
-const username = process.env.SEED_USERNAME ?? "admin";
-const password = process.env.SEED_PASSWORD ?? "admin1234";
+const username = env.STREAMLINE_USERNAME;
+const password = env.STREAMLINE_PASSWORD;
 
 async function seed() {
   const email = `${username}@streamline.local`;
@@ -19,14 +20,14 @@ async function seed() {
       },
     });
 
-    console.log(`✅ Пользователь создан: ${username}`);
+    console.log(`✅ User created: ${username}`);
     console.log(`   username: ${username}`);
     console.log(`   password: ${password}`);
     console.log(`   email:    ${result.user.email}`);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     if (message.toLowerCase().includes("already")) {
-      console.log(`ℹ️  Пользователь "${username}" уже существует, пропускаем`);
+      console.log(`ℹ️  User "${username}" already exists, skipping`);
     } else {
       throw error;
     }
@@ -35,7 +36,7 @@ async function seed() {
 
 seed()
   .catch((error) => {
-    console.error("❌ Ошибка при создании пользователя:", error);
+    console.error("❌ Error creating user:", error);
     process.exitCode = 1;
   })
   .finally(async () => {
