@@ -85,6 +85,8 @@ All environment variables must be typed and validated via `zod` in `lib/env.ts`.
 ## Working with plans
 
 Plan files are located in the `.plans/active` directory.
+Before executing a plan, ask the user which plan from `.plans/active` to execute now.
+After successful completion of a plan, the plan file is moved to the `.plans/archive/` directory.
 
 ## In progress
 
