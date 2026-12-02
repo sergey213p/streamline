@@ -74,13 +74,13 @@ All environment variables must be typed and validated via `zod` in `lib/env.ts`.
 # Commit Rules
 
 - **Language**: Commits are written in English.
-- **Prefix**: Every commit message must start with the emoji and text tag `🤖[AI]`.
-- **Format**: `🤖[AI] <type>: <message>`
+- **Prefix**: Every commit message must start with the emoji and text tag `🤖 [AI]`.
+- **Format**: `🤖 [AI] <type>: <message>`
   - `<type>` — one of: `feat`, `fix`, `refactor`, `docs`, `style`, `test`, `chore`
   - `<message>` — short description in the imperative mood, lowercase, no trailing period
 - **Examples**:
-  - `🤖[AI] feat: add task filtering by status`
-  - `🤖[AI] fix: handle empty task list on dashboard`
+  - `🤖 [AI] feat: add task filtering by status`
+  - `🤖 [AI] fix: handle empty task list on dashboard`
 
 ## Working with plans
 
