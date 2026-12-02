@@ -12,6 +12,10 @@ export default async function BoardPage() {
     redirect("/");
   }
 
+  if (session.user.role === "admin") {
+    redirect("/settings");
+  }
+
   return (
     <div className="flex min-h-screen flex-col">
       <header className="flex items-center justify-between border-b border-border px-6 py-4">

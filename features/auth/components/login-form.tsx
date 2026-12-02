@@ -44,7 +44,7 @@ export function LoginForm() {
   const onSubmit = async (values: LoginValues) => {
     setFormError(null);
 
-    const { error } = await authClient.signIn.username({
+    const { data, error } = await authClient.signIn.username({
       username: values.username,
       password: values.password,
     });
@@ -57,7 +57,7 @@ export function LoginForm() {
       return;
     }
 
-    router.push("/board");
+    router.push(data?.user.role === "admin" ? "/settings" : "/board");
     router.refresh();
   };
 
