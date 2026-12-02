@@ -71,6 +71,17 @@ All environment variables must be typed and validated via `zod` in `lib/env.ts`.
 - **No comments**: Do NOT write explanatory comments, inline comments, block comments, or TODO/FIXME markers in code files unless explicitly requested by the user. Let the code speak for itself through clear naming and structure.
 - **Imports**: Always use the `@/` path alias for internal imports (e.g., `@/components/ui/button`, `@/features/tasks/...`, `@/lib/env`). Do not use relative paths such as `./` or `../`.
 
+# Commit Rules
+
+- **Language**: Commits are written in English.
+- **Prefix**: Every commit message must start with the emoji and text tag `🤖[AI]`.
+- **Format**: `🤖[AI] <type>: <message>`
+  - `<type>` — one of: `feat`, `fix`, `refactor`, `docs`, `style`, `test`, `chore`
+  - `<message>` — short description in the imperative mood, lowercase, no trailing period
+- **Examples**:
+  - `🤖[AI] feat: add task filtering by status`
+  - `🤖[AI] fix: handle empty task list on dashboard`
+
 ## Working with plans
 
 Plan files are located in the `.plans/active` directory.
