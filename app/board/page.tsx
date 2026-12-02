@@ -9,7 +9,7 @@ export default async function BoardPage() {
   const session = await getServerSession();
 
   if (!session) {
-    redirect("/login");
+    redirect("/");
   }
 
   return (
