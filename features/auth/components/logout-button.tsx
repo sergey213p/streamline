@@ -15,7 +15,7 @@ export function LogoutButton() {
   const handleSignOut = async () => {
     setIsPending(true);
     await authClient.signOut();
-    router.push("/login");
+    router.push("/");
     router.refresh();
   };
 
