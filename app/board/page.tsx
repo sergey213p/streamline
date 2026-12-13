@@ -12,7 +12,7 @@ export default async function BoardPage() {
     redirect("/");
   }
 
-  if (session.user.role === "admin") {
+  if (session.user.superuser) {
     redirect("/settings");
   }
 

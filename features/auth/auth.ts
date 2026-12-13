@@ -14,5 +14,14 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
   },
+  user: {
+    additionalFields: {
+      superuser: {
+        type: "boolean",
+        defaultValue: false,
+        input: false,
+      },
+    },
+  },
   plugins: [username(), admin(), nextCookies()],
 });

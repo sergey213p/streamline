@@ -23,7 +23,7 @@ async function seed() {
       },
     });
 
-    await db.update(user).set({ role: "admin" }).where(eq(user.id, result.user.id));
+    await db.update(user).set({ superuser: true }).where(eq(user.id, result.user.id));
 
     console.log(`✅ User created: ${username}`);
     console.log(`   username: ${username}`);
@@ -39,10 +39,10 @@ async function seed() {
         .limit(1);
 
       if (existing[0]) {
-        await db.update(user).set({ role: "admin" }).where(eq(user.id, existing[0].id));
+        await db.update(user).set({ superuser: true }).where(eq(user.id, existing[0].id));
       }
 
-      console.log(`ℹ️  User "${username}" already exists, promoted to admin`);
+      console.log(`ℹ️  User "${username}" already exists, promoted to superuser`);
     } else {
       throw error;
     }

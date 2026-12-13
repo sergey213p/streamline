@@ -57,7 +57,6 @@ Required variables:
 - `BETTER_AUTH_URL` — Base URL of the application (e.g., `http://localhost:3000`)
 - `POSTGRES_USER` — PostgreSQL database user
 - `POSTGRES_PASSWORD` — PostgreSQL database password
-- `POSTGRES_DB` — PostgreSQL database name (default: `streamline`)
 - `DATABASE_URL` — Full PostgreSQL connection string (e.g., `postgresql://user:password@localhost:5432/streamline`)
 - `PGADMIN_DEFAULT_EMAIL` — pgAdmin default login email (for local dev)
 - `PGADMIN_DEFAULT_PASSWORD` — pgAdmin default login password (for local dev)
