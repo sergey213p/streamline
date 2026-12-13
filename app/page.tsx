@@ -9,7 +9,7 @@ export default async function Home() {
   const session = await getServerSession();
 
   if (session) {
-    redirect(session.user.role === "admin" ? "/settings" : "/board");
+    redirect(session.user.superuser ? "/settings" : "/board");
   }
 
   return (

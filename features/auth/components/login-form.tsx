@@ -57,7 +57,7 @@ export function LoginForm() {
       return;
     }
 
-    router.push(data?.user.role === "admin" ? "/settings" : "/board");
+    router.push(data?.user.superuser ? "/settings" : "/board");
     router.refresh();
   };
 
