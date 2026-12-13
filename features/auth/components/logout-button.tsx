@@ -20,9 +20,14 @@ export function LogoutButton({ className, variant = "default" }: LogoutButtonPro
 
   const handleSignOut = async () => {
     setIsPending(true);
-    await authClient.signOut();
-    router.push("/");
-    router.refresh();
+
+    try {
+      await authClient.signOut();
+    } finally {
+      setIsPending(false);
+      router.push("/");
+      router.refresh();
+    }
   };
 
   if (variant === "nav") {
