@@ -70,6 +70,12 @@ All environment variables must be typed and validated via `zod` in `lib/env.ts`.
 - **No comments**: Do NOT write explanatory comments, inline comments, block comments, or TODO/FIXME markers in code files unless explicitly requested by the user. Let the code speak for itself through clear naming and structure.
 - **Imports**: Always use the `@/` path alias for internal imports (e.g., `@/components/ui/button`, `@/features/tasks/...`, `@/lib/env`). Do not use relative paths such as `./` or `../`.
 
+# Branch Rules
+
+- **Base branch**: New branches are always created from `develop`, never from `main`.
+- **No pushing to `main`**: Never push to `main` directly; changes reach `main` only through pull requests.
+- **Naming**: `<type>/<short-description>` (e.g., `feat/departments-creation`, `fix/empty-task-list`).
+
 # Commit Rules
 
 - **Language**: Commits are written in English.
